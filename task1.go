@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-const CalWidth = 21 // Seven cells of three characters each.
+const CalWidth = 21
 
 func PrintCalendar(year int, month time.Month, mark int) {
 	first := time.Date(year, month, 1, 0, 0, 0, 0, time.UTC)
@@ -20,7 +20,6 @@ func PrintCalendar(year int, month time.Month, mark int) {
 	fmt.Println(title)
 	fmt.Println(" Mo Tu We Th Fr Sa Su")
 
-	// Go numbers Sunday as 0. Shift the columns so Monday comes first.
 	firstColumn := (int(first.Weekday()) + 6) % 7
 	fmt.Print(strings.Repeat(" ", firstColumn*3))
 	for day := 1; day <= last.Day(); day++ {

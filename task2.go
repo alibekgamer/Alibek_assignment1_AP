@@ -34,7 +34,6 @@ func Paginate(books []Book, page, size int) ([]Book, int, error) {
 
 	lo := (page - 1) * size
 	hi := lo + min(size, len(books)-lo)
-	// Set the page's capacity to its length so append allocates a new array.
 	return books[lo:hi:hi], totalPages, nil
 }
 

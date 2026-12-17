@@ -34,6 +34,8 @@ func Paginate(books []Book, page, size int) ([]Book, int, error) {
 
 	lo := (page - 1) * size
 	hi := lo + min(size, len(books)-lo)
+	// The third index caps capacity at hi-lo, so appending a book allocates
+	// a new backing array and preserves the next book in the original slice.
 	return books[lo:hi:hi], totalPages, nil
 }
 
